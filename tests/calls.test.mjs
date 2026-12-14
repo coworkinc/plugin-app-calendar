@@ -14,9 +14,9 @@ await build({
 			export { SqliteDatabase } from "./server/runtime/sqlite-database.ts";
 			export { applyMigrations } from "./server/runtime/migrate.ts";
 			export { createSession } from "./src/lib/auth/session.ts";
-			export * as eventsRoute from "./external/app-calendar/src/routes/calendar/events/route.ts";
-			export * as eventRoute from "./external/app-calendar/src/routes/calendar/events/[eventId]/route.ts";
-			export * as retryRoute from "./external/app-calendar/src/routes/calendar/events/[eventId]/video/route.ts";
+			export * as eventsRoute from "./packages/plugin-app-calendar/src/routes/calendar/events/route.ts";
+			export * as eventRoute from "./packages/plugin-app-calendar/src/routes/calendar/events/[eventId]/route.ts";
+			export * as retryRoute from "./packages/plugin-app-calendar/src/routes/calendar/events/[eventId]/video/route.ts";
 			export * as statusRoute from "./src/app/api/calls/status/route.ts";
 			export * as settingsRoute from "./src/app/api/calls/settings/route.ts";
 			export { ensureMeetingLink } from "./src/lib/meetings/service.ts";
