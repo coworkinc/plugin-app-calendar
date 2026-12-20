@@ -25,8 +25,13 @@ const { migrations } = JSON.parse(readFileSync(join(root, "src/lib/migrations/bu
 const sqlite = new Database(":memory:");
 for (const migration of migrations) for (const statement of migration.statements) sqlite.exec(statement);
 const orm = drizzle(sqlite);
-// The booking code reads a D1-style result; better-sqlite3 reports the same number as `changes`.
-globalThis.__db = { run: async (query) => ({ meta: { changes: orm.run(query).changes } }) };
+// D1 counts trigger writes in its change metadata as well as the rows directly inserted.
+const totalChanges = sqlite.prepare("SELECT total_changes()").pluck();
+globalThis.__db = { run: async (query) => {
+	const before = totalChanges.get();
+	orm.run(query);
+	return { meta: { changes: totalChanges.get() - before } };
+} };
 sqlite.prepare("INSERT INTO users (id, email, name, password_hash, role, created_at) VALUES ('h1', 'h1@one.test', 'H', 'x', 'user', 1)").run();
 
 const bookable = { name: "Intro", hostIds: ["h1"], location: "", color: "blue", timeZone: "UTC" };
@@ -46,4 +51,13 @@ test("a slot is taken by an accepted, tentative or self-made overlapping event",
 
 test("declined, cancelled and not-yet-answered events do not block a slot, as in the availability list", async () => {
 	for (const status of ["declined", "cancelled", "needs-action"]) { busy(status); assert.equal(await book(), true, status); }
+});
+
+test("CalDAV trigger writes do not make a successful multi-host booking look busy on D1", async () => {
+	sqlite.exec("DELETE FROM calendar_events");
+	sqlite.prepare("INSERT INTO users (id, email, name, password_hash, role, created_at) VALUES ('h2', 'h2@one.test', 'H2', 'x', 'user', 1)").run();
+	const event = { ...bookable, hostIds: ["h1", "h2"] };
+	assert.equal(await createBookedCalendarEvents({}, event, "Guest", "g@x.test", START, END), true);
+	assert.equal(await createBookedCalendarEvents({}, event, "Other guest", "other@x.test", START, END), false);
+	assert.deepEqual(sqlite.prepare("SELECT user_id FROM calendar_events ORDER BY user_id").pluck().all(), event.hostIds);
 });
