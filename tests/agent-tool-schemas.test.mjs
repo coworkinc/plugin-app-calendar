@@ -12,7 +12,7 @@ await build({
 	stdin: {
 		contents: `
 			export { emailToolSchemas } from "./src/lib/agent/tools.ts";
-			export { calendarToolSchemas } from "./packages/plugin-app-calendar/src/tools/calendar-tools.ts";
+			export { calendarToolSchemas } from "./extensions/plugin-app-calendar/src/tools/calendar-tools.ts";
 		`,
 		resolveDir: root,
 		sourcefile: "agent-schema-entry.ts",

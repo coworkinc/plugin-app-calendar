@@ -41,6 +41,18 @@
 			],
 			"pages": [
 				"/calendar"
+			],
+			"settings": [
+				{
+					"scope": "admin",
+					"page": "admin/general",
+					"label": "admin.nav.general",
+					"icon": "calendar",
+					"permission": "primary",
+					"search": [
+						"general.dav"
+					]
+				}
 			]
 		},
 		"sdk": "^1.0.0",

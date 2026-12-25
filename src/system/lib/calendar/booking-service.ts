@@ -9,7 +9,7 @@ import { expandEvent, expandEventOccurrences } from "@mailflare/plugin-sdk/host/
 import { OFF_CALENDAR_RESPONSES } from "@mailflare/plugin-sdk/host/lib/calendar/response-status";
 
 /*
- * What Calendar offers other apps as `calendar.v1` (registered by packages/plugin-app-calendar): which times a set of
+ * What Calendar offers other apps as `calendar.v1` (registered by extensions/plugin-app-calendar): which times a set of
  * people is busy, and booking an event for each of them in one atomic step. Booking uses it when Calendar is there.
  */
 
