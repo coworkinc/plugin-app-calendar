@@ -2,6 +2,8 @@
 
 Calendar: a [Mailflare](https://github.com/coworkinc/mailflare) plugin.
 
+<img src="screenshots/calendar.png" alt="Calendar">
+
 List it in Mailflare's `mailflare.config.json`; the build downloads it:
 
 ```json
