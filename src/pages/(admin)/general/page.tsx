@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import { useLanguage } from "@mailflare/plugin-sdk/host/components/language-provider";
 import { PageHeader, Section, SectionGroup, SettingRow, Skeleton, Switch } from "@mailflare/plugin-sdk/host/design-system";
 import { loadSettings, saveSettings } from "./api";
+import { ActivitySwitches } from "@mailflare/plugin-sdk/host/components/activity/activity-switches";
 
 export default function CalendarSettingsPage() {
 	const { t } = useLanguage();
@@ -37,5 +38,6 @@ export default function CalendarSettingsPage() {
 				<SettingRow label={t("general.davEnabled")} htmlFor="dav-enabled">{enabled === null && !loadFailed ? <Skeleton className="h-8 w-24" /> : <Switch id="dav-enabled" checked={!!enabled} onCheckedChange={change} disabled={enabled === null || saving} />}</SettingRow>
 			</Section>
 		</SectionGroup>
+		<ActivitySwitches app="app-calendar" />
 	</div>;
 }

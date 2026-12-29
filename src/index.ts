@@ -13,6 +13,14 @@ export default definePlugin({
 	description: "Calendar, invitations, feeds and reminders.",
 	capabilities: [],
 	registers: {
+		// Off until the administrator switches it on.
+		activities: [
+			{ type: "calendar.event_created", label: "Event created" },
+			{ type: "calendar.event_updated", label: "Event changed" },
+			{ type: "calendar.event_deleted", label: "Event without guests deleted" },
+			{ type: "calendar.event_with_guests_deleted", label: "Event with guests deleted" },
+			{ type: "calendar.outside_invitation", label: "Invitation to or from outside" },
+		],
 		tools: async () => (await import("./tools")).calendarTools,
 		"app.badge": async (ctx) => (await import("./system/lib/calendar/badge")).waitingInvitationCount(ctx),
 		"dav.areas": [{ area: "calendars", load: async () => (await import("./dav/area")).default }],
